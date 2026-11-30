@@ -34,7 +34,8 @@ export async function replaceFfmpeg(options: ffmpeg.FfmpegOptions = {}): Promise
         electronVersion = await readElectronVersion(electronDist),
         ffmpegPath = path.resolve(electronDist, ffmpegLocation, ffmpegName),
     } = options;
-    const ffmpegCachedPath = path.join(os.tmpdir(), `theia-cli/cache/electron-v${electronVersion}`, ffmpegName);
+    // The artifact is downloaded for the host platform and architecture, so key the cache by them as well.
+    const ffmpegCachedPath = path.join(os.tmpdir(), `theia-cli/cache/electron-v${electronVersion}-${process.platform}-${electronGet.getHostArch()}`, ffmpegName);
     if (await fs.pathExists(ffmpegCachedPath)) {
         shouldDownload = false; // If the file is already cached, do not download.
         console.warn('Found cached ffmpeg library.');
